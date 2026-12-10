@@ -10,4 +10,4 @@ run_worker_first = ["/api/*"]
 # Isi id dari perintah: npx wrangler kv namespace create DB
 [[kv_namespaces]]
 binding = "DB"
-id = "ISI_ID_KV_DI_SINI"
+id = "9778fc64bb1a469a82604e8d4253d21a"
