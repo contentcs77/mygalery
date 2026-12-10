@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Galeri Video</title>
+<style>
+:root{--bg:#f4f6fb;--c:#fff;--tx:#151a30;--mu:#667090;--ac:#4f46e5;--ln:#e3e7f2;--pr:#e11d48}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.wrap{max-width:1180px;margin:auto;padding:0 16px}
+header{background:var(--c);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:9}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0}
+#logo{font-weight:800;font-size:20px}#logo img{height:40px;display:block}
+.rt{text-align:right;font-size:12px;color:var(--mu);display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.btn{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:600;cursor:pointer;text-align:center}
+.btn.g{background:#fff;color:var(--ac);border:1px solid var(--ln)}.btn.wa{background:#25d366;color:#06260f}
+.btn:disabled{opacity:.4}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}
+nav a{padding:6px 14px;border-radius:99px;white-space:nowrap;color:var(--mu);font-weight:500}
+nav a.on{background:var(--ac);color:#fff}
+main{padding:18px 16px 40px}
+h2{font-size:20px;margin:26px 0 12px}h3{margin:14px 0 8px}
+.back{margin-top:8px}
+.bn{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:21/8;min-height:150px}
+.bt{display:flex;height:100%;transition:transform .6s}
+.bs{min-width:100%;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:22px;color:#fff;font-weight:800;font-size:clamp(18px,3.2vw,34px);text-shadow:0 2px 8px #0008}
+.ar{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:#fffc;font-size:22px;cursor:pointer}
+.ar.l{left:10px}.ar.r{right:10px}
+.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card,.sc,.tl{background:var(--c);border:1px solid var(--ln);border-radius:12px}
+.card{padding:16px;margin-bottom:12px}
+.sc{display:flex;gap:12px;align-items:center;padding:10px;cursor:pointer}
+.sc .th{width:100px;aspect-ratio:16/10;flex:none}.sc small{display:block;color:var(--mu)}
+.tl{padding:10px;cursor:pointer;display:flex;flex-direction:column;gap:6px}.tl .th{aspect-ratio:3/4}
+.th{background-size:cover;background-position:center;border-radius:8px}
+.pr s{color:var(--mu);margin-right:8px;font-size:13px}.pr span{color:var(--pr);font-weight:700}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}
+.tabs button{border:1px solid var(--ln);background:#fff;border-radius:99px;padding:6px 16px;cursor:pointer;white-space:nowrap}
+.tabs .on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pgn{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:16px}
+.fm{display:flex;flex-direction:column;gap:10px}
+input,select,textarea{border:1px solid var(--ln);border-radius:8px;padding:9px;background:#fff;color:var(--tx);width:100%}
+.txt{white-space:pre-line}.sc2{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--ln);padding:8px;text-align:left}
+.bar{position:relative;display:flex;justify-content:space-between;gap:10px;padding:6px 0}
+.bar i{position:absolute;left:0;bottom:0;height:3px;background:var(--ac);border-radius:3px}.bar em{font-style:normal;font-weight:700}
+footer{background:var(--c);border-top:1px solid var(--ln);padding:24px 0;color:var(--mu)}
+footer .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+footer b{display:block;color:var(--tx);margin-bottom:6px}footer a{display:block;padding:2px 0}
+.md{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:12px;z-index:20}.md.on{display:flex}
+.mb{background:var(--c);border-radius:14px;max-height:96vh;overflow-y:auto;position:relative;width:min(94vw,520px)}
+.mp{background:#000;position:relative;width:100%}.mp iframe,.mp video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mi{padding:16px}.mi p{margin:4px 0}
+.x{position:absolute;right:8px;top:8px;z-index:2;border:0;background:#fffe;border-radius:50%;width:32px;height:32px;cursor:pointer}
+@media(max-width:900px){.g3{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.g3{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}footer .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bt{transition:none}}
+</style></head><body>
+<header><div class="wrap"><div class="top"><a id="logo" href="#/"></a>
+<div class="rt"><span id="clk"></span><button class="btn g" id="adm">Admin</button></div></div>
+<nav id="nav"><a href="#/">Beranda</a><a href="#/galeri">Galeri</a><a href="#/tentang">Tentang Kami</a><a href="#/cek">Cek Transaksi</a><a href="#/leaderboard">Leaderboard</a></nav></div></header>
+<main class="wrap" id="app">Memuat…</main>
+<footer><div class="wrap">
+<div><b>Peta Situs</b><a href="#/">Beranda</a><a href="#/cek">Cek Transaksi</a><a href="#/leaderboard">Leaderboard</a><a href="#/hubungi">Hubungi Kami</a></div>
+<div><b>Dukungan</b><a href="#/harga">Daftar Harga</a></div>
+<div><b>Legalitas</b><a href="#/kebijakan">Kebijakan Privasi</a><a href="#/syarat">Syarat &amp; Ketentuan</a></div>
+</div></footer>
+<div class="md" id="md"><div class="mb" id="mb"></div></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),rp=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
+let S,T=sessionStorage.getItem("tk")||"",bt,gp=0;
+const api=async(p,o={})=>{const r=await fetch("/api/"+p,{...o,headers:{"content-type":"application/json",...(T?{authorization:"Bearer "+T}:{})}}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"Gagal");return d};
+const get=id=>S.items.find(i=>i.id===id);
+function parse(u){u=u||"";let m;if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/))return{t:"yt",id:m[1]};if(m=u.match(/tiktok\.com\/.*video\/(\d+)/))return{t:"tt",id:m[1]};return/^https?:/.test(u)?{t:"mp4",src:u}:null}
+const th=it=>{const p=parse(it.url),u=it.thumb||(p?.t==="yt"?`https://img.youtube.com/vi/${p.id}/hqdefault.jpg`:"");return`style="background-image:${u?`url('${esc(u)}'),`:""}linear-gradient(135deg,#6366f1,#22d3ee)"`};
+const side=it=>`<div class="sc" data-v="${esc(it.id)}"><div class="th" ${th(it)}></div><div><b>${esc(it.title)}</b><small>${esc(it.site||S.store)}</small></div></div>`;
+const tile=it=>`<div class="tl" data-v="${esc(it.id)}"><div class="th" ${th(it)}></div><b>${esc(it.title)}</b><div class="pr">${it.old>it.price?`<s>${rp(it.old)}</s>`:""}<span>${rp(it.price)}</span></div></div>`;
+const pg=(t,h)=>$("#app").innerHTML=`<a class="btn g back" href="#/">← Kembali ke Beranda</a><h2>${t}</h2>${h}`;
+const txt=(t,k)=>pg(t,`<div class="card txt">${esc(S.pages?.[k]||"Belum diisi.")}</div>`);
+
+function home(){
+ const B=S.banners?.length?S.banners:[{title:S.store}],pop=(S.popular||[]).map(get).filter(Boolean).slice(0,9),C=["Semua","Paket 1","Paket 2","Paket 3","Voucher","PPOB"];let bi=0;
+ $("#app").innerHTML=`<div class="bn"><div class="bt" id="bt">${B.map(b=>`<a class="bs" ${b.link?`href="${esc(b.link)}"`:""} style="background-image:${b.img?`url('${esc(b.img)}'),`:""}linear-gradient(120deg,#4f46e5,#06b6d4)">${esc(b.title||"")}</a>`).join("")}</div><button class="ar l" id="bp" aria-label="Sebelumnya">‹</button><button class="ar r" id="bx" aria-label="Berikutnya">›</button></div>
+ <h2>Video Terpopuler</h2><div class="grid g3">${pop.map(side).join("")||"<p>Belum diatur.</p>"}</div>
+ <h2>Katalog Video</h2><div class="tabs" id="tb">${C.map((c,i)=>`<button class="${i?"":"on"}">${c}</button>`).join("")}</div><div class="grid g4" id="ct"></div>`;
+ const go=d=>{bi=(bi+d+B.length)%B.length;$("#bt").style.transform=`translateX(-${bi*100}%)`},run=()=>{clearInterval(bt);bt=setInterval(()=>go(1),(S.interval||5)*1e3)};
+ $("#bp").onclick=()=>{go(-1);run()};$("#bx").onclick=()=>{go(1);run()};run();
+ const cat=c=>{$("#ct").innerHTML=S.items.filter(i=>c==="Semua"||i.cat===c).slice(0,12).map(tile).join("")||"<p>Belum ada video di kategori ini.</p>"};
+ $("#tb").onclick=e=>{if(e.target.tagName!=="BUTTON")return;[...$("#tb").children].forEach(b=>b.classList.toggle("on",b===e.target));cat(e.target.textContent)};cat("Semua");
+}
+function galeri(){const n=16,L=S.items,N=Math.max(1,Math.ceil(L.length/n));gp=Math.min(gp,N-1);
+ pg("Galeri",`<div class="grid g4">${L.slice(gp*n,gp*n+n).map(tile).join("")}</div><div class="pgn"><button class="btn g" id="gp" ${gp?"":"disabled"}>‹</button><span>${gp+1} / ${N}</span><button class="btn g" id="gn" ${gp<N-1?"":"disabled"}>›</button></div>`);
+ $("#gp").onclick=()=>{gp--;galeri()};$("#gn").onclick=()=>{gp++;galeri()}}
+function cek(){pg("Cek Transaksi",`<form class="card fm" id="ck"><input name="c" placeholder="Kode pesanan (contoh: WI1A2B3C)" required><input name="w" placeholder="4 digit terakhir no. WA" maxlength="4" inputmode="numeric" required><button class="btn">Cek</button></form><div id="rs"></div>`);
+ $("#ck").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const d=await api(`track?code=${encodeURIComponent(f.get("c"))}&w=${encodeURIComponent(f.get("w"))}`);$("#rs").innerHTML=`<div class="card"><b>${esc(d.title)}</b><br>Durasi: ${esc(d.dur)}<br>Status: <b>${esc(d.status)}</b></div>`}catch(x){$("#rs").innerHTML=`<div class="card">${esc(x.message)}</div>`}}}
+async function leaderboard(){pg("Leaderboard",`<div id="lb" class="card">Memuat…</div>`);const d=await api("stats"),mx=Math.max(1,...d.items.map(x=>x.n));
+ $("#lb").innerHTML=`<h3>Video paling banyak dipesan</h3>`+(d.items.map((x,i)=>`<div class="bar"><span>${i+1}. ${esc(get(x.id)?.title||x.id)}</span><em>${x.n}</em><i style="width:${x.n/mx*100}%"></i></div>`).join("")||"Belum ada pesanan.")+`<h3>Kategori terlaris</h3>`+(Object.entries(d.cats).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><em>${v}</em></div>`).join("")||"Belum ada pesanan.")}
+function harga(){const K=["code","item","member","silver","gold","vip","status"];pg("Daftar Harga",`<div class="card sc2"><table><tr>${K.map(h=>`<th>${h[0].toUpperCase()+h.slice(1)}</th>`).join("")}</tr>${(S.prices||[]).map(r=>`<tr>${K.map(k=>`<td>${esc(r[k])}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="7">Belum ada data.</td></tr>`}</table></div>`)}
+function hubungi(){pg("Hubungi Kami",`<div class="card txt">${esc(S.pages?.hubungi||"")}</div><form class="card fm" id="hf"><input name="n" placeholder="Nama" required><input name="w" placeholder="No. WA" inputmode="tel" required><textarea name="m" rows="4" placeholder="Kendala atau pertanyaan cara pemesanan" required></textarea><button class="btn">Kirim ke WhatsApp</button></form><h3>Ulasan</h3><div class="grid g3">${(S.reviews||[]).map(r=>`<div class="card"><p>“${esc(r.text)}”</p><b>${esc(r.name)}</b></div>`).join("")||"<p>Belum ada ulasan.</p>"}</div>`);
+ $("#hf").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);open(`https://wa.me/${S.wa}?text=`+encodeURIComponent(`Halo, saya ${f.get("n")} (${f.get("w")}).\n${f.get("m")}`),"_blank")}}
+const R={"":home,galeri,tentang:()=>txt("Tentang Kami","tentang"),cek,leaderboard,harga,hubungi,kebijakan:()=>txt("Kebijakan Privasi","kebijakan"),syarat:()=>txt("Syarat & Ketentuan","syarat")};
+function route(){clearInterval(bt);const h=location.hash.slice(2);(R[h]||home)();[...$("#nav").children].forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#/"+h));scrollTo(0,0)}
+function hdr(){$("#logo").innerHTML=S.logo?`<img src="${esc(S.logo)}" alt="${esc(S.store)}">`:esc(S.store);document.title=S.store}
+
+/* ---- jendela video + form pemesanan ---- */
+const close=()=>{$("#md").classList.remove("on");$("#mb").innerHTML=""};
+function openItem(id){const it=get(id),p=parse(it.url),s=it.start|0,e=it.end|0,v=it.ratio==="9/16";
+ const pl=p?.t==="yt"?`<iframe src="https://www.youtube.com/embed/${p.id}?autoplay=1&rel=0&start=${s}${e>s?"&end="+e:""}" allow="autoplay;fullscreen" allowfullscreen></iframe>`:p?.t==="tt"?`<iframe src="https://www.tiktok.com/player/v1/${p.id}?autoplay=1" allow="autoplay;fullscreen"></iframe>`:p?`<video src="${esc(p.src)}#t=${s}" controls autoplay playsinline></video>`:"";
+ $("#mb").style.width=v?"min(94vw,400px)":"min(94vw,820px)";
+ $("#mb").innerHTML=`<button class="x" aria-label="Tutup">✕</button><div class="mp" style="aspect-ratio:${v?"9/16":"16/9"}">${pl}</div><div class="mi"><h3>${esc(it.title)}</h3><div class="pr">${it.old>it.price?`<s>${rp(it.old)}</s>`:""}<span>${rp(it.price)}</span></div><p><b>Durasi:</b> ${esc(it.dur||"-")}</p><p><b>Cara pemesanan:</b> ${esc(it.how||"Isi form di bawah, lalu lanjut ke WhatsApp.")}</p>
+ <form class="fm" id="of" style="margin-top:10px"><input name="name" placeholder="Nama" required><input name="wa" placeholder="No. WA" inputmode="tel" required><select name="dur"><option>10-20 detik</option><option>20-30 detik</option></select><input name="ref" placeholder="Link video referensi (opsional)"><select name="rt"><option value="">Referral: Tidak ada</option><option value="1">Referral: Ada</option></select><input name="referral" placeholder="Nama referral" hidden><button class="btn">Pesan</button></form><div id="oo"></div></div>`;
+ $("#md").classList.add("on");const F=$("#of");F.rt.onchange=()=>F.referral.hidden=!F.rt.value;
+ F.onsubmit=async ev=>{ev.preventDefault();const f=Object.fromEntries(new FormData(F)),rf=f.rt?(f.referral||"-"):"Tidak ada";
+  try{const d=await api("order",{method:"POST",body:JSON.stringify({item:id,name:f.name,wa:f.wa,dur:f.dur,ref:f.ref,referral:rf})});
+   const m=`Halo, saya ingin memesan.\nKode: ${d.code}\nNama: ${f.name}\nVideo: ${it.title}\nDurasi: ${f.dur}\nReferensi: ${f.ref||"-"}\nReferral: ${rf}`;
+   $("#oo").innerHTML=`<p style="margin:10px 0">Pesanan tercatat. Kode: <b>${d.code}</b> (simpan untuk Cek Transaksi)</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${S.wa}?text=${encodeURIComponent(m)}">Lanjut ke WhatsApp</a>`}catch(x){$("#oo").textContent=x.message}}}
+
+/* ---- admin ---- */
+async function admin(){const m=$("#mb");$("#md").classList.add("on");m.style.width="min(94vw,780px)";
+ if(!T){m.innerHTML=`<button class="x" aria-label="Tutup">✕</button><form class="fm mi" id="lf"><h3>Login Admin</h3><input type="password" name="p" placeholder="Password" required><button class="btn">Masuk</button><div id="le"></div></form>`;
+  $("#lf").onsubmit=async e=>{e.preventDefault();try{T=(await api("login",{method:"POST",body:JSON.stringify({password:e.target.p.value})})).token;sessionStorage.setItem("tk",T);admin()}catch(x){$("#le").textContent=x.message}};return}
+ let O;try{O=await api("orders")}catch(x){T="";sessionStorage.removeItem("tk");return admin()}
+ m.innerHTML=`<button class="x" aria-label="Tutup">✕</button><div class="mi"><h3>Pengaturan situs (JSON)</h3><p class="mu">Logo, banner, interval slider (detik), video populer, item/harga, teks halaman, tabel harga, ulasan.</p><textarea id="js" rows="14" style="font-family:monospace;font-size:12px">${esc(JSON.stringify(S,null,2))}</textarea><p><button class="btn" id="sv">Simpan</button> <button class="btn g" id="lo">Keluar</button> <span id="am"></span></p>
+ <h3>Pesanan masuk</h3><div class="sc2"><table><tr><th>Kode</th><th>Nama</th><th>WA</th><th>Video</th><th>Durasi</th><th>Referral</th><th>Status</th></tr>${O.slice().reverse().map(o=>`<tr><td>${o.code}</td><td>${esc(o.name)}</td><td>${esc(o.wa)}</td><td>${esc(get(o.item)?.title||o.item)}</td><td>${esc(o.dur)}</td><td>${esc(o.referral)}</td><td><button data-s="${o.code}">${esc(o.status)}</button></td></tr>`).join("")}</table></div></div>`;
+ $("#sv").onclick=async()=>{try{const d=JSON.parse($("#js").value);await api("site",{method:"PUT",body:JSON.stringify(d)});S=d;hdr();$("#am").textContent="Tersimpan";route()}catch(x){$("#am").textContent="Gagal: "+x.message}};
+ $("#lo").onclick=()=>{T="";sessionStorage.removeItem("tk");close()};
+ m.querySelectorAll("[data-s]").forEach(b=>b.onclick=async()=>{const s=prompt("Status baru (mis. Diproses, Selesai):",b.textContent);if(s){await api("status",{method:"POST",body:JSON.stringify({code:b.dataset.s,status:s})});admin()}})}
+
+document.addEventListener("click",e=>{if(e.target.id==="md"||e.target.closest(".x"))return close();const v=e.target.closest("[data-v]");if(v)openItem(v.dataset.v)});
+addEventListener("keydown",e=>e.key==="Escape"&&close());
+$("#adm").onclick=admin;addEventListener("hashchange",route);
+setInterval(()=>$("#clk").textContent=new Date().toLocaleString("id-ID",{timeZone:"Asia/Jakarta",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",second:"2-digit"})+" WIB",1000);
+(async()=>{try{S=await api("site")}catch(e){$("#app").textContent="Gagal memuat data.";return}hdr();route()})();
+</script></body></html>
