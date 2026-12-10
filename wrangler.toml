@@ -1,0 +1,13 @@
+name = "mygalery"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Halaman di folder public disajikan langsung; hanya /api/* yang dijalankan Worker
+[assets]
+directory = "./public"
+run_worker_first = ["/api/*"]
+
+# Isi id dari perintah: npx wrangler kv namespace create DB
+[[kv_namespaces]]
+binding = "DB"
+id = "ISI_ID_KV_DI_SINI"
