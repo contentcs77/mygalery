@@ -43,6 +43,26 @@ export default{async fetch(req,env){
       const a=await orders(),i={},c={};a.forEach(o=>{i[o.item]=(i[o.item]||0)+1;c[o.cat]=(c[o.cat]||0)+1});
       return J({items:Object.entries(i).map(([id,n])=>({id,n})).sort((x,y)=>y.n-x.n).slice(0,10),cats:c});
     }
+    if (p === "orders" && m === "POST") {
+  const b = await req.json().catch(() => ({}));
+  const name = String(b.name ?? b.nama ?? "").trim().slice(0, 60);
+  const wa = String(b.wa ?? b.whatsapp ?? b.phone ?? b.telp ?? "").replace(/\D/g, "");
+  const item = String(b.item ?? b.id ?? b.paket ?? "").trim();
+  const note = String(b.note ?? b.catatan ?? b.msg ?? "").slice(0, 300);
+  if (!name || wa.length < 8 || !item) return J({ error: "Data pesanan tidak lengkap" }, 400);
+  const s = await site();
+  const it = s.items.find((x) => x.id === item);
+  const a = await orders();
+  const code = "ORD" + Date.now().toString(36).toUpperCase().slice(-6) + Math.floor(Math.random() * 90 + 10);
+  a.unshift({
+    code, name, wa, item,
+    title: it?.title || item, cat: it?.cat || "", price: it?.price || 0, dur: it?.dur || "",
+    note, status: "Baru", at: Date.now()
+  });
+  await env.DB.put("orders", JSON.stringify(a));
+  return J({ ok: 1, code });
+}
+
     if(!await ok(req,env))return J({error:"Tidak diizinkan"},401);
     if(p==="site"&&m==="PUT"){const b=await req.json();
       if(!Array.isArray(b.items))return J({error:"Format data salah"},400);
